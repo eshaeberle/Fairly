@@ -1,0 +1,10 @@
+# Keep local credentials and configuration outside the repository.
+.env
+.env.*
+*.pem
+*.key
+
+# Exclude operating-system metadata and Python caches.
+.DS_Store
+__pycache__/
+*.py[cod]

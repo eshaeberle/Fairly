@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <!-- iPhone Home Screen icon, browser icon, and install metadata. -->
+  <meta name="apple-mobile-web-app-title" content="Fairly">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/fairly-icon-192.png">
+  <link rel="manifest" href="fairly.webmanifest">
+  <title>Plan a ride · Fairly Madrid</title>
+  
+  <!-- Deferred scripts run in order. Libraries and shared data load before the planner. -->
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="data/routes.js"></script>
+  <script defer src="data/airport-routes.js"></script>
+  <script defer src="js/places.js"></script>
+  <script defer src="js/prices.js?v=20261206-3"></script>
+  <script defer src="vendor/traffic-tile-decoder.js"></script>
+  <script defer src="data/madrid-overview.js"></script>
+  <script defer src="js/map.js?v=20261206-5"></script>
+  <script defer src="js/app.js?v=20261206-5"></script>
+<link rel="stylesheet" href="css/style.css?v=20261206-5">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="masthead">
+    <a class="brand" href="index.html" aria-label="Fairly home">fairly<span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Plan a ride</a><a href="results.html">Compare</a></nav>
+    <span class="city"><span class="live-dot"></span> Madrid</span>
+  </div></header>
+  <main id="main" class="shell">
+<div class="layout home-layout">
+  <!-- app.js fills the route selectors and validates the trip before opening results. -->
+  <section class="trip-planner" aria-labelledby="home-title">
+    <p class="location-tag"><span class="pin-icon" aria-hidden="true"></span> MADRID RIDE COMPARISON</p>
+    <h1 id="home-title">Every ride,<br><em>fairly priced.</em></h1>
+    <p class="intro">Compare ride apps and Madrid taxis before you set off.</p>
+    <form id="route-form" novalidate>
+      <div class="fields">
+        <div class="route-track" aria-hidden="true"><span>A</span><span>B</span></div>
+        <div class="route-fields">
+          <label for="origin">Where are you leaving from?</label>
+          <select id="origin" name="from"></select>
+          <label for="destination">Where are you going?</label>
+          <select id="destination" name="to"></select>
+        </div>
+        <button class="swap" id="swap" type="button" aria-label="Swap pickup and destination" title="Swap pickup and destination">⇅</button>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <!-- The date field becomes available when the user chooses Leave later. -->
+      <fieldset class="depart"><legend>Departure</legend>
+        <label><input type="radio" name="when" value="now" checked><span>↗ &nbsp; Leave now</span></label>
+        <label><input type="radio" name="when" value="later"><span>◷ &nbsp; Leave later</span></label>
+      </fieldset>
+      <label id="later-field" class="later-field" hidden>Departure in Madrid time<input id="later" type="datetime-local" name="depart"></label>
+      <!-- Optional inputs choose the fare scenario carried to the comparison page. -->
+      <div class="fare-conditions" role="group" aria-label="Fare conditions">
+        <label for="fare-weather">Pickup weather</label>
+        <select id="fare-weather" name="weather">
+          <option value="auto">Automatic</option>
+          <option>Dry</option><option>Rain</option><option>Heavy rain/storm</option>
+        </select>
+        <label class="fare-event"><input type="checkbox" id="fare-event" name="event" value="1"> Major event nearby</label>
+      </div>
+      <button class="primary" type="submit">Compare rides <span aria-hidden="true">↗</span></button>
+    </form>
+  </section>
+
+<!-- map.js updates the route, source and distance using these shared element IDs. -->
+<section class="map-card" id="route-map" tabindex="-1" aria-labelledby="map-title">
+  <header class="map-heading"><div><p class="eyebrow"><span class="live-dot"></span> MADRID, SPAIN</p><h2 id="map-title">Your route</h2></div>
+    <button class="outline" type="button" id="fit" title="Fit route to the map">⤢ <span>Fit route</span></button></header>
+  <div class="map-wrap"><div id="map" aria-label="Interactive driving route map of Madrid"></div>
+  <p id="tile-warning" class="tile-warning" role="status" hidden></p></div>
+  <div class="map-summary"><div><span class="eyebrow">DISTANCE</span><strong id="distance">—</strong></div>
+    <div><span class="eyebrow">DRIVING TIME</span><strong id="duration">—</strong></div>
+    <div><span class="eyebrow">ROUTING</span><strong id="route-source">—</strong></div></div>
+  <!-- The two traffic overlays load on demand and have separate status and legend text. -->
+  <details class="map-details">
+    <summary>Traffic &amp; map details</summary>
+    <p id="routing-status" role="status"></p>
+    <div class="traffic-controls"><label><input id="road-traffic-toggle" type="checkbox"> Show TomTom road traffic</label></div>
+    <div id="road-traffic-legend" class="traffic-legend road-traffic-legend" hidden><span>Near free flow</span><span>Slow</span><span>Very slow</span><span>Closed</span></div>
+    <p id="road-traffic-status" role="status"></p>
+    <div class="traffic-controls"><label><input id="traffic-toggle" type="checkbox"> Show city traffic sensors</label><button id="refresh" type="button" hidden>Refresh ↻</button></div>
+    <div id="traffic-legend" class="traffic-legend" hidden><span>Flowing</span><span>Slow</span><span>Queues</span><span>Congested</span></div>
+    <p id="traffic-status" role="status">Sensor readings from Madrid City Council.</p>
+    <button class="text-button" id="export" type="button" disabled>Download route GeoJSON ↓</button>
+  </details>
+</section>
+
+    <!-- Each shortcut fills the selectors using its stored place IDs. -->
+    <section class="quick-trips" aria-labelledby="quick-title"><h2 class="eyebrow" id="quick-title">QUICK TRIPS</h2>
+      <button type="button" data-from="tower" data-to="molina"><span>IE Tower <b>→</b> María de Molina</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-from="molina" data-to="tower"><span>María de Molina <b>→</b> IE Tower</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-from="molina" data-to="alcala"><span>María de Molina <b>→</b> Puerta de Alcalá</span><span aria-hidden="true">↗</span></button>
+    </section>
+</div>
+</main>
+  <footer class="site-footer"><p>Fairly <span>·</span> An IE University student project</p></footer>
+</body>
+</html>

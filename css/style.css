@@ -1,0 +1,229 @@
+/* Shared color and type tokens for the planner, map, and fare comparison. */
+:root {
+  color-scheme: light;
+  --ink: #132d44;
+  --muted: #506477;
+  --green: #496937;
+  --lime: #dcedbc;
+  --canvas: #f5f6f0;
+  --line: #d9e1d8;
+  --white: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+/* Base layout, native-control defaults, and keyboard and screen-reader utilities. */
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #477349; outline-offset: 3px; }
+.skip { position: absolute; top: -100px; background: white; z-index: 20; padding: 14px; }
+.skip:focus { top: 8px; left: 8px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* On phones, the two navigation links sit below the brand and city label. */
+.site-header { border-bottom: 1px solid var(--line); background: #fcfcf8; }
+.masthead, .shell, .site-footer { max-width: 1440px; margin: auto; padding-inline: clamp(18px, 5vw, 72px); }
+.masthead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-top: 12px; }
+.brand { display: inline-flex; gap: 5px; align-items: baseline; font-size: 35px; font-weight: 850; letter-spacing: -.09em; text-decoration: none; line-height: 1; }
+.brand span { color: var(--green); font-size: .79em; }
+.city, .location-tag { display: inline-flex; align-items: center; gap: 8px; border-radius: 100px; font-weight: 720; }
+.city { color: var(--green); background: #e9eee2; padding: 7px 12px; font-size: 12px; }
+.live-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 100%; background: #6b8c4f; }
+.masthead nav { order: 2; width: 100%; display: flex; gap: clamp(11px, 4vw, 30px); align-items: stretch; }
+.masthead nav a { display: grid; align-items: center; text-decoration: none; font-size: clamp(11px, 3.2vw, 14px); font-weight: 650; color: var(--muted); min-height: 44px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.masthead nav a:hover, .masthead nav a[aria-current] { color: var(--ink); border-color: #709454; }
+/* Use a single column by default. Wider layouts are defined at the end of the file. */
+.shell { padding-top: clamp(24px, 4.5vw, 66px); padding-bottom: 40px; }
+.layout { display: grid; gap: 26px; align-items: start; }
+.layout > * { min-width: 0; }
+.location-tag { background: #ebefe4; color: #35522c; padding: 7px 11px; font-size: 10px; letter-spacing: .105em; margin: 0 0 14px; }
+.pin-icon { width: 9px; height: 9px; border: 2px solid currentColor; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: inline-block; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 12px; font-size: clamp(42px, 10.1vw, 80px); line-height: .96; letter-spacing: -.075em; font-weight: 830; }
+h1 em { font-style: normal; color: var(--green); }
+.intro { color: var(--muted); font-size: clamp(14px, 2vw, 17px); line-height: 1.5; margin-bottom: 18px; max-width: 37ch; }
+/* Line up the A/B markers, trip selectors, and swap button in one card. */
+.fields { display: grid; grid-template-columns: 19px minmax(0, 1fr) 44px; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--white); border-radius: 18px; padding: 10px 11px; }
+.route-fields { display: grid; grid-template-columns: minmax(0, 1fr); }
+.route-fields label { font-size: 11px; color: var(--muted); padding-top: 4px; }
+.route-fields label[for="destination"] { border-top: 1px solid #e6ebe4; padding-top: 9px; }
+.route-fields select { width: 100%; min-width: 0; min-height: 34px; margin: 0 0 5px; font-size: 14px; font-weight: 740; background: transparent; border: 0; }
+.route-fields select[aria-invalid="true"] { color: #8c2828; }
+.route-track { display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; height: 57px; padding-block: 4px; }
+.route-track::before { content: ""; height: 100%; position: absolute; top: 0; left: 50%; border-left: 1px dashed #9aa8a6; }
+.route-track span, .trip-point-letter { position: relative; display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: white; font-size: 10px; font-weight: 780; }
+.route-track span + span, .trip-point-letter-b { border-radius: 5px; background: var(--lime); color: var(--ink); }
+.swap { border: 0; border-radius: 50%; background: #eef2ea; min-height: 44px; font-size: 24px; font-weight: 650; }
+.swap:hover, .outline:hover { background: var(--lime); }
+/* Keep native radios accessible while styling their associated touch targets. */
+.depart { display: flex; border: 0; padding: 0; margin: 13px 0; min-width: 0; gap: 8px; }
+.depart legend { font-size: 11px; font-weight: 720; padding: 0; margin-bottom: 5px; }
+.depart label { position: relative; flex: 1; min-width: 0; cursor: pointer; }
+.depart input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.depart span { display: grid; place-items: center; min-height: 44px; padding: 0 4px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.depart input:checked + span { background: #e6efdb; border-color: #91a581; color: #35522c; }
+.depart input:focus-visible + span { outline: 3px solid #477349; outline-offset: 2px; }
+.later-field { display: grid; gap: 5px; margin: 0 0 14px; font-size: 12px; font-weight: 700; }
+.later-field input { border: 1px solid var(--line); min-height: 44px; border-radius: 10px; background: white; padding: 8px; min-width: 0; }
+/* Share the primary action style between the form button and provider link. */
+.primary { display: flex; width: 100%; min-height: 50px; border: 0; border-radius: 11px; padding: 12px 17px; align-items: center; justify-content: space-between; gap: 18px; background: var(--ink); color: white; font-size: 15px; font-weight: 750; text-decoration: none; }
+.primary span { color: var(--lime); font-size: 20px; line-height: 1; }
+.primary:hover { background: #23465d; }
+.quick-trips { display: grid; gap: 5px; margin-top: 20px; }
+.eyebrow { font-size: 10px; font-weight: 780; letter-spacing: .13em; color: #4a6056; margin-bottom: 3px; }
+.quick-trips button { display: flex; align-items: center; justify-content: space-between; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 8px 6px; min-height: 44px; text-align: left; font-size: 13px; font-weight: 630; }
+.quick-trips button:hover { background: #e9eee2; border-radius: 7px; }
+.quick-trips b { padding: 0 5px; }
+.quick-trips b, .quick-trips button > span + span { color: var(--green); }
+.form-error, .result-error { background: #f8eaea; border-radius: 8px; color: #8b2929; padding: 9px 11px; margin: 8px 0; font-size: 13px; }
+/* Size the Leaflet viewport, then style the pins, route animation, and status notice. */
+.map-card { background: white; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.map-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 13px 15px; }
+.map-heading p { display: flex; align-items: center; gap: 6px; }
+.map-heading h2 { font-size: 22px; margin: 0; letter-spacing: -.045em; }
+.outline { min-height: 44px; border: 1px solid var(--line); border-radius: 9px; background: white; padding: 0 10px; font-size: 12px; font-weight: 700; }
+.map-wrap { position: relative; }
+#map { z-index: 0; height: clamp(245px, 72vw, 420px); background-color: #e7eee1; background-image: radial-gradient(#a8b8a2 1px, transparent 1px); background-size: 16px 16px; }
+#map.map-has-overview { background: #eeeee5; }
+.map-tile { filter: saturate(.72); }
+.map-route-reveal { stroke-dasharray: 1; animation: draw-map-route .68s ease-out both; }
+@keyframes draw-map-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.route-pin { display: grid; width: 30px; height: 30px; place-items: center; border: 3px solid white; color: white; background: var(--ink); box-shadow: 0 2px 6px #132d444f; border-radius: 100%; font-size: 11px; font-weight: 800; }
+.route-pin.finish { background: #d1e8ab; color: #192e23; }
+.route-label.leaflet-tooltip { font-family: inherit; padding: 5px 8px; font-weight: 750; font-size: 11px; border: 0; color: var(--ink); box-shadow: 0 2px 8px #132d442b; border-radius: 7px; }
+.tile-warning { position: absolute; z-index: 1; left: 8px; top: 8px; max-width: calc(100% - 65px); padding: 6px 8px; border-radius: 6px; background: #fffffff0; color: var(--muted); font-size: 10px; pointer-events: none; }
+/* Keep distance, drive time, and source in three columns above the traffic controls. */
+.map-summary { display: grid; grid-template-columns: .8fr 1fr 1.05fr; padding: 13px 10px; border-bottom: 1px solid var(--line); }
+.map-summary div { display: grid; align-content: start; min-width: 0; gap: 4px; padding-inline: 8px; }
+.map-summary div + div { border-left: 1px solid var(--line); }
+.map-summary strong { line-height: 1.15; font-size: 17px; letter-spacing: -.03em; overflow-wrap: anywhere; }
+#route-source { font-size: 14px; }
+.map-details { padding: 0 15px; font-size: 12px; }
+.map-details summary { display: list-item; padding-block: 14px; font-weight: 680; min-height: 44px; }
+.map-details p { color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
+.traffic-controls { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 6px; }
+.traffic-controls label { display: flex; align-items: center; min-height: 44px; gap: 5px; cursor: pointer; }
+.traffic-controls input { accent-color: var(--green); }
+.traffic-controls button, .text-button { padding: 0; min-height: 44px; background: transparent; border: 0; font-weight: 650; text-decoration: underline; }
+.traffic-legend { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 8px; }
+.traffic-legend span::before { content: ""; width: 7px; height: 7px; border-radius: 100%; background: #19856a; display: inline-block; margin-right: 4px; }
+.traffic-legend span:nth-child(2)::before { background: #d4a12a; }
+.traffic-legend span:nth-child(3)::before { background: #e1743e; }
+.traffic-legend span:nth-child(4)::before { background: #bc4251; }
+/* The comparison starts with the itinerary, then the map and fare options. */
+.back-link { display: inline-flex; align-items: center; min-height: 42px; margin: -8px 0 2px; font-size: 13px; font-weight: 720; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.results-layout h1 { font-size: clamp(38px, 8vw, 65px); }
+.results-layout { row-gap: 16px; }
+.results-layout #map { height: clamp(205px, 52vw, 300px); }
+.trip-points { display: grid; gap: 6px; margin-block: 10px 8px; }
+.trip-point { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 670; }
+.departure-note { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+.options-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.045em; }
+.fare-scenario { color: var(--green); font-size: 12px; margin: 4px 0 10px; font-weight: 680; }
+/* Use radio state for the segmented sort and for the selected fare card. */
+.results-controls { display: grid; gap: 4px; margin-bottom: 9px; }
+.fare-sort, .ride-choices { padding: 0; margin: 0; min-width: 0; border: 0; }
+.fare-sort { display: flex; gap: 4px; padding: 3px; border-radius: 11px; background: #e9eee2; }
+.fare-sort label { position: relative; flex: 1; cursor: pointer; }
+.fare-sort label span { min-height: 41px; display: grid; place-items: center; border-radius: 8px; font-size: 13px; font-weight: 740; color: var(--muted); }
+.fare-sort input, .ride-radio { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fare-sort input:checked + span { background: var(--white); color: var(--ink); box-shadow: 0 1px 3px #132d4416; }
+.fare-sort input:focus-visible + span, .ride-radio:focus-visible + .ride-choice { outline: 3px solid #477349; outline-offset: -3px; }
+.conditions-disclosure summary { min-height: 44px; padding: 12px 3px; color: var(--muted); font-weight: 670; font-size: 13px; }
+.fare-cards { display: grid; gap: 8px; animation: appear .24s both; }
+.fare-card { position: relative; min-width: 0; }
+.ride-choice { display: block; min-width: 0; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; cursor: pointer; }
+.ride-radio:checked + .ride-choice { background: #edf4e2; border-color: #648154; box-shadow: inset 0 0 0 1px #648154; }
+.fare-top { display: flex; align-items: center; gap: 8px; }
+.provider-logo { flex: 0 0 47px; width: 47px; height: 41px; object-fit: contain; border-radius: 7px; background: white; }
+.taxi-rank-icon { display: grid; place-items: center; border: 1px solid var(--line); color: #a22337; font-weight: 780; font-size: 15px; }
+/* Share the conditions form layout between the planner and the results disclosure. */
+.fare-conditions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px 12px; align-items: center; padding: 10px 12px; background: white; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+#route-form .fare-conditions { margin-bottom: 12px; }
+.fare-conditions select { min-width: 0; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.fare-event { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-height: 37px; }
+.fare-event input { accent-color: var(--green); }
+.weather-basis { grid-column: 1 / -1; font-size: 11px; line-height: 1.5; color: var(--muted); margin: 0; }
+.fare-identity { flex: 1; min-width: 0; }
+.fare-name { display: block; margin-bottom: 2px; font-size: 15px; letter-spacing: -.03em; font-weight: 750; }
+.fare-identity small, .fare-price small { display: block; color: var(--muted); font-size: 10px; line-height: 1.35; }
+.fare-price { text-align: right; white-space: nowrap; }
+.fare-price strong { font-size: clamp(17px, 4.3vw, 22px); letter-spacing: -.07em; }
+.cheapest-badge { display: inline-block; border-radius: 20px; padding: 4px 7px; margin-bottom: 6px; background: var(--lime); color: #324c2b; font-size: 10px; font-weight: 760; }
+.fare-time { display: block; margin: 5px 0 0 55px; font-size: 11px; color: var(--muted); }
+/* Keep the selected action visible and pad for phones with a bottom safe area. */
+.ride-action { position: sticky; bottom: 0; z-index: 2; background: var(--canvas); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+.fineprint { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+/* Pulse the placeholders until app.js reveals the estimates. */
+.fare-loading p { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 710; }
+.fare-skeleton { display: grid; grid-template-columns: 39px minmax(0, 1fr) 52px; align-items: center; gap: 10px; min-height: 62px; border: 1px solid var(--line); border-radius: 14px; background: white; padding: 10px; margin-bottom: 7px; }
+.fare-skeleton > * { height: 10px; border-radius: 6px; background: #e1e9d8; animation: fade-fare .65s ease-in-out infinite alternate; }
+.fare-skeleton span { height: 30px; }
+.fare-skeleton i { width: 65%; }
+@keyframes fade-fare { from { opacity: .48; } to { opacity: 1; } }
+@keyframes appear { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.site-footer { display: flex; gap: 8px 16px; justify-content: space-between; flex-wrap: wrap; padding-top: 16px; padding-bottom: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.site-footer p { margin: 0; }
+.site-footer span { color: var(--green); }
+.site-footer a { font-weight: 680; }
+/* Compact the comparison header and controls so fares are visible sooner on phones. */
+@media (max-width: 839px) {
+  body[data-page="results"] .shell { padding-top: 14px; }
+  .results-layout { row-gap: 12px; }
+  .comparison-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+  .results-layout h1 { grid-area: 1 / 1; margin: 0; font-size: clamp(29px, 8vw, 36px); }
+  .comparison-header .back-link { grid-area: 1 / 2; min-height: 44px; margin: 0; }
+  .comparison-header :is(.trip-points, .departure-note, .result-error) { grid-column: 1 / -1; }
+  .trip-points { margin-block: 4px 5px; }
+  .results-layout .map-heading { padding: 3px 12px; }
+  .results-layout .map-heading .eyebrow { display: none; }
+  .results-layout .map-heading h2 { font-size: 19px; }
+  .results-layout .map-summary { padding-block: 8px; }
+  .results-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+  .results-controls:has(details[open]) { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .conditions-disclosure summary { font-size: 12px; }
+}
+/* Place navigation inline once it fits next to the brand and city label. */
+@media (min-width: 620px) {
+  .masthead { padding-top: 0; min-height: 70px; }
+  .masthead nav { order: 0; width: auto; align-self: stretch; }
+  .map-heading, .map-details { padding-inline: 20px; }
+  .map-summary { padding-inline: 13px; }
+  .map-summary div { padding-inline: 10px; }
+}
+/* Place the map beside the planner or results on wide screens. */
+@media (min-width: 840px) {
+  .layout { grid-template-columns: minmax(285px, .7fr) minmax(0, 1.15fr); gap: clamp(28px, 5.2vw, 80px); }
+  .results-layout { grid-template-columns: minmax(300px, .85fr) minmax(0, 1fr); grid-template-areas: "trip map" "options map"; gap: 16px clamp(26px, 4vw, 60px); }
+  .results-layout .comparison-header { grid-area: trip; }
+  .results-layout .comparison { grid-area: options; }
+  .results-layout .map-card { grid-area: map; }
+  .map-card { position: sticky; top: 16px; }
+  #map, .results-layout #map { height: clamp(375px, 36vw, 560px); }
+  .fields { padding: 12px; }
+  .trip-planner .intro { margin-bottom: 22px; }
+  .quick-trips { margin-top: 23px; }
+  .map-heading { padding-block: 15px; }
+}
+/* Match the route script's reduced-motion behavior for all CSS animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
+/* Place the quick trips below the form and let the map span both rows on wide screens. */
+.home-layout { row-gap: 22px; }
+.quick-trips { margin-top: 0; }
+@media (min-width: 840px) {
+  .home-layout { grid-template-rows: auto 1fr; }
+  .home-layout .map-card { grid-column: 2; grid-row: 1 / 3; }
+  .home-layout .quick-trips { grid-column: 1; grid-row: 2; }
+}
+
+/* The TomTom legend matches the canvas road colors in map.js. */
+.road-traffic-legend span:nth-child(1)::before { background: #228057; }
+.road-traffic-legend span:nth-child(2)::before { background: #ab7507; }
+.road-traffic-legend span:nth-child(3)::before { background: #dd4935; }
+.road-traffic-legend span:nth-child(4)::before { background: #92172d; }

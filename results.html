@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <!-- Keep the app identity and icons consistent with the trip planner. -->
+  <meta name="apple-mobile-web-app-title" content="Fairly">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/fairly-icon-192.png">
+  <link rel="manifest" href="fairly.webmanifest">
+  <title>Compare rides · Fairly Madrid</title>
+  
+  <!-- Load pricing data and the weather module before booting the results page. -->
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="data/routes.js"></script>
+  <script defer src="data/airport-routes.js"></script>
+  <script defer src="js/places.js"></script>
+  <script defer src="data/pricing-db.js?v=20261206-3"></script>
+  <script defer src="js/prices.js?v=20261206-3"></script>
+  <script defer src="js/weather.js?v=20261206-3"></script>
+  <script defer src="vendor/traffic-tile-decoder.js"></script>
+  <script defer src="data/madrid-overview.js"></script>
+  <script defer src="js/map.js?v=20261206-5"></script>
+  <script defer src="js/app.js?v=20261206-5"></script>
+<link rel="stylesheet" href="css/style.css?v=20261206-5">
+</head>
+<body data-page="results">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="masthead">
+    <a class="brand" href="index.html" aria-label="Fairly home">fairly<span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Plan a ride</a><a href="results.html" aria-current="page">Compare</a></nav>
+    <span class="city"><span class="live-dot"></span> Madrid</span>
+  </div></header>
+  <main id="main" class="shell">
+<div class="layout results-layout">
+  <!-- app.js fills the itinerary from the URL and sends it back through Edit trip. -->
+  <header class="comparison-header" aria-labelledby="results-title">
+    <a class="back-link" id="edit-trip" href="index.html">← &nbsp; Edit trip</a>
+    <h1 id="results-title">Compare <em>rides.</em></h1>
+    <div class="trip-points" id="itinerary" aria-label="Trip locations">
+      <span class="trip-point"><span class="trip-point-letter" aria-hidden="true">A</span><span id="itinerary-from"></span></span>
+      <span class="trip-point"><span class="trip-point-letter trip-point-letter-b" aria-hidden="true">B</span><span id="itinerary-to"></span></span>
+    </div>
+    <p class="departure-note" id="departure-note"></p>
+    <p class="result-error" id="result-error" role="alert" hidden></p>
+  </header>
+
+<!-- The route appears before the fare list in the mobile reading order. -->
+<section class="map-card" id="route-map" tabindex="-1" aria-labelledby="map-title">
+  <header class="map-heading"><div><p class="eyebrow"><span class="live-dot"></span> MADRID, SPAIN</p><h2 id="map-title">Your route</h2></div>
+    <button class="outline" type="button" id="fit" title="Fit route to the map">⤢ <span>Fit route</span></button></header>
+  <div class="map-wrap"><div id="map" aria-label="Interactive driving route map of Madrid"></div>
+  <p id="tile-warning" class="tile-warning" role="status" hidden></p></div>
+  <div class="map-summary"><div><span class="eyebrow">DISTANCE</span><strong id="distance">—</strong></div>
+    <div><span class="eyebrow">DRIVING TIME</span><strong id="duration">—</strong></div>
+    <div><span class="eyebrow">ROUTING</span><strong id="route-source">—</strong></div></div>
+  <!-- The source diagnostic, traffic layers and GeoJSON export live in this disclosure. -->
+  <details class="map-details">
+    <summary>Traffic &amp; map details</summary>
+    <p id="routing-status" role="status"></p>
+    <div class="traffic-controls"><label><input id="road-traffic-toggle" type="checkbox"> Show TomTom road traffic</label></div>
+    <div id="road-traffic-legend" class="traffic-legend road-traffic-legend" hidden><span>Near free flow</span><span>Slow</span><span>Very slow</span><span>Closed</span></div>
+    <p id="road-traffic-status" role="status"></p>
+    <div class="traffic-controls"><label><input id="traffic-toggle" type="checkbox"> Show city traffic sensors</label><button id="refresh" type="button" hidden>Refresh ↻</button></div>
+    <div id="traffic-legend" class="traffic-legend" hidden><span>Flowing</span><span>Slow</span><span>Queues</span><span>Congested</span></div>
+    <p id="traffic-status" role="status">Sensor readings from Madrid City Council.</p>
+    <button class="text-button" id="export" type="button" disabled>Download route GeoJSON ↓</button>
+  </details>
+</section>
+  <!-- Announce fare loading while the visual placeholders remain decorative. -->
+  <section class="comparison" aria-label="Ride options">
+    <div class="fare-loading" id="loading" role="status">
+      <p>Checking fares…</p>
+      <div class="fare-skeleton" aria-hidden="true"><span></span><i></i><b></b></div>
+      <div class="fare-skeleton" aria-hidden="true"><span></span><i></i><b></b></div>
+    </div>
+    <div id="comparison-results" hidden>
+      <header class="options-heading">
+        <h2>Ride options</h2>
+        <p id="fare-scenario" class="fare-scenario" role="status"></p>
+      </header>
+      <!-- Sorting reorders the current estimates. Fare conditions recalculate them. -->
+      <div class="results-controls">
+        <fieldset class="fare-sort" id="sort">
+          <legend class="visually-hidden">Sort ride options</legend>
+          <label><input type="radio" name="fare-sort" value="price" checked><span>Cheapest</span></label>
+          <label><input type="radio" name="fare-sort" value="time"><span>Fastest</span></label>
+        </fieldset>
+        <details class="conditions-disclosure">
+          <summary>Fare conditions</summary>
+          <div class="fare-conditions" role="group" aria-label="Fare conditions">
+            <label for="fare-weather">Pickup weather</label>
+            <select id="fare-weather">
+              <option value="auto">Automatic</option>
+              <option>Dry</option><option>Rain</option><option>Heavy rain/storm</option>
+            </select>
+            <label class="fare-event"><input type="checkbox" id="fare-event"> Major event nearby</label>
+            <p class="weather-basis"><span id="weather-status" role="status"></span> <a id="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></p>
+          </div>
+        </details>
+      </div>
+      <!-- The app renders one radio option per provider and points the action to the selection. -->
+      <fieldset id="ride-choices" class="ride-choices">
+        <legend class="visually-hidden">Choose a ride</legend>
+        <div id="fare-cards" class="fare-cards"></div>
+      </fieldset>
+      <p class="fineprint" id="fare-basis"></p>
+      <div class="ride-action">
+        <a class="primary" id="selected-fare-link" target="_blank" rel="noopener noreferrer"><b id="selected-fare-label"></b><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div></main>
+  <footer class="site-footer"><p>Fairly <span>·</span> An IE University student project</p></footer>
+</body>
+</html>

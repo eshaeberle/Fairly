@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Fairly",
+  "short_name": "Fairly",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f6f7f2",
+  "background_color": "#f6f7f2",
+  "icons": [
+    {
+      "src": "assets/fairly-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/fairly-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
